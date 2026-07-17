@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador TOTP 2FA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Generador TOTP 2FA</h1>
+        <form id="totp-form">
+            <div class="form-group">
+                <label for="secret">Secret (Base32)*:</label>
+                <input type="text" id="secret" name="secret" required placeholder="Ej: JBSWY3DPEHPK3PXP">
+            </div>
+
+            <div class="form-group">
+                <label for="period">Período (segundos)*:</label>
+                <select id="period" name="period" required>
+                    <option value="30">30 segundos</option>
+                    <option value="60">60 segundos</option>
+                    <option value="120">120 segundos</option>
+                    <option value="180">180 segundos</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="datetime">Fecha/Hora (Opcional):</label>
+                <input type="datetime-local" id="datetime" name="datetime">
+                <small>Dejar vacío para usar tiempo actual del servidor.</small>
+            </div>
+
+            <button type="submit">Generar Token</button>
+        </form>
+
+        <div id="result-container" class="hidden">
+            <div class="token-display">
+                <h2>Token Generado:</h2>
+                <div id="token-value" class="token">------</div>
+            </div>
+
+            <div class="validity-info">
+                <p id="validity-window">Válido desde --:--:-- hasta --:--:--</p>
+                <div class="countdown">
+                    <span>Tiempo restante: </span>
+                    <span id="countdown-timer">--</span><span> segundos</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="error-container" class="hidden error">
+            <p id="error-message"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
